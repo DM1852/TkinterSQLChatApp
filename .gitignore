@@ -1,0 +1,12 @@
+#The venv
+chatappENV/
+
+#python cache files (* is a wildcard for anything .pyc)
+__pycache__/
+*.pyc
+
+#VSC settings
+.vscode/
+
+#secret settings
+.env
