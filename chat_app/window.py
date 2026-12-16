@@ -17,11 +17,14 @@ class ChatWindow:
         self.root = tk.Tk()
         self.root.title("Chat")
         self.root.minsize(400, 300)
-        
+        self._create_widgets()
+
+    def _create_widgets(self) -> None:
+        """Create the widgets inside the window: chat log, message box, send button"""
         # When the window is resized, give the extra space to row 0 and column 0.
         self.root.rowconfigure(0, weight=1)
         self.root.columnconfigure(0, weight=1)
-
+        
         # The conversation. "disabled" means the user can't type into it.
         self.chat_log = ScrolledText(
             self.root, width=60, height=20, wrap="word", state="disabled"
@@ -29,20 +32,21 @@ class ChatWindow:
         self.chat_log.grid(
             row=0, column=0, columnspan=2, sticky="nsew", padx=10, pady=(10, 5)
         )
-
+        
         # The box where the user types a new message.
         self.message_entry = ttk.Entry(self.root)
         self.message_entry.grid(
             row=1, column=0, sticky="ew", padx=(10, 5), pady=(0, 10)
         )
-
+        
         # No other method needs the button later, so it doesn't need "self.".
         send_button = ttk.Button(self.root, text="Send", command=self.send_message)
         send_button.grid(row=1, column=1, padx=(0, 10), pady=(0, 10))
-
+        
         # Pressing Enter in the message box sends the message too.
         self.message_entry.bind("<Return>", self.send_message)
         self.message_entry.focus_set()
+        
 
     def run(self) -> None:
         """Show the window and keep it open until the user closes it."""
