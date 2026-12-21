@@ -13,7 +13,7 @@ class ChatWindow:
     """
 
     def __init__(self) -> None:
-        # The main window. Every other widget is created inside it.
+        # The main window, Every other widget is created inside it
         self.root = tk.Tk()
         self.root.title("Chat")
         self.root.minsize(400, 300)
@@ -25,7 +25,7 @@ class ChatWindow:
         self.root.rowconfigure(0, weight=1)
         self.root.columnconfigure(0, weight=1)
         
-        # The conversation. "disabled" means the user can't type into it.
+        # The state "disabled" means the user cant type into it
         self.chat_log = ScrolledText(
             self.root, width=60, height=20, wrap="word", state="disabled"
         )
@@ -33,27 +33,27 @@ class ChatWindow:
             row=0, column=0, columnspan=2, sticky="nsew", padx=10, pady=(10, 5)
         )
         
-        # The box where the user types a new message.
+        # The box where the user types a new message
         self.message_entry = ttk.Entry(self.root)
         self.message_entry.grid(
             row=1, column=0, sticky="ew", padx=(10, 5), pady=(0, 10)
         )
         
-        # No other method needs the button later, so it doesn't need "self.".
-        send_button = ttk.Button(self.root, text="Send", command=self.send_message)
+        # No other method needs the button later, so it doesnt need "self."
+        send_button = ttk.Button(self.root, text="Send", command=self.send_message) #click button
         send_button.grid(row=1, column=1, padx=(0, 10), pady=(0, 10))
         
-        # Pressing Enter in the message box sends the message too.
-        self.message_entry.bind("<Return>", self.send_message)
+        # Pressing Enter in the message box sends the message to
+        self.message_entry.bind("<Return>", self.send_message) #enter key button
         self.message_entry.focus_set()
         
 
     def run(self) -> None:
-        """Show the window and keep it open until the user closes it."""
+        """Show the window and keep it open until the user closes it"""
         self.root.mainloop()
 
     def send_message(self, event: tk.Event | None = None) -> None:
-        """Take the text from the message box and show it in the chat log."""
+        """Take the text from the message box and show it in the chat log"""
         text = self.message_entry.get().strip()
         if not text:
             return
@@ -62,7 +62,7 @@ class ChatWindow:
         self.show_message(f"You: {text}")
 
     def show_message(self, text: str) -> None:
-        """Add one line of text to the bottom of the chat log."""
+        """Add one line of text to the bottom of the chat log"""
         self.chat_log.configure(state="normal")
         self.chat_log.insert(tk.END, text + "\n")
         self.chat_log.configure(state="disabled")
@@ -70,7 +70,7 @@ class ChatWindow:
 
 
 def main() -> None:
-    """Open the chat window."""
+    """Open the chat window"""
     window = ChatWindow()
     window.run()
 
